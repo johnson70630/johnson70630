@@ -4,9 +4,15 @@
 
 **Data Engineer · USC M.S. in Applied Data Science**
 
-I build scalable data pipelines, analytics-ready datasets, and reliable data infrastructure for AI, analytics, and business applications. I’m pursuing full-time opportunities in data engineering, analytics engineering, and data platform engineering.
+I got into data engineering in Taipei, where I turned trading reports built in Excel into daily Python pipelines. At USC, I built a Databricks lakehouse that helped the AI course-assistant team understand what students used, how the models performed, and what each one cost. I’m looking for full-time roles in data engineering, analytics engineering, and data platform engineering.
 
 [LinkedIn](https://linkedin.com/in/johnson-chang/) · [Email](mailto:johnson.work1998@gmail.com) · [All repositories](https://github.com/johnson70630?tab=repositories)
+
+## Selected experience
+
+- **USC Viterbi · Data Engineer Research Assistant.** The course assistant handled **50K+ interactions a week**. I changed the daily Delta Lake jobs to process only the relevant arrival-date partitions and merge updates safely on reruns. That cut daily pipeline runtime by **about 80%**.
+- **AllSumJobs · Data Engineer Intern.** Some job-market interactions arrived after the daily extraction window. I switched ingestion from event dates to arrival-time watermarks so those records made it into the recommendation datasets. The AWS pipeline supported **2M+ historical interactions**.
+- **Capital Futures · Analytics Engineer.** I replaced a manual CRM-to-Excel workflow with a MySQL reporting database and daily Python updates. That cut daily reporting time by **70%** across roughly **100K customer accounts**.
 
 ## Ride the Data Line
 
@@ -15,9 +21,9 @@ Pick a stop to see what happens to the data.
 <details>
 <summary>🟠 <strong>Ingestion Station</strong> · Follow a blockchain event</summary>
 
-My blockchain platform processes more than **3 million records** into datasets for investment research and governance analysis. Uniswap and Aave events arrive over WebSockets. A separate poller samples Chainlink prices, so each feed can run at its own pace.
+I led the **USC Blockchain Club** project that processed **2M+ on-chain events** for blockchain education and analytics. Follow a Uniswap swap or an Aave event from a WebSocket feed through Kafka and Spark Structured Streaming to partitioned files in S3. Checkpoints let the stream pick up where it left off.
 
-**Along the line** · Alchemy APIs → Kafka → PySpark → partitioned Parquet
+**Along the line** · Alchemy APIs → Kafka → Spark Structured Streaming → Parquet on S3 → Snowflake
 
 [Explore Real-Time Blockchain Analytics →](https://github.com/johnson70630/Real-Time-Blockchain-Analytics)
 
@@ -37,7 +43,9 @@ A Uniswap V3 swap starts as an event from The Graph. Airflow picks up new events
 <details>
 <summary>🟢 <strong>Observability Depot</strong> · Investigate a healthy-looking run</summary>
 
-All **9 tasks** passed in one validation run of my simulated chatbot analytics platform. Four of its **48 monitoring checks** still raised warnings. The DataOps Command Center lets you trace a warning back to the checks and execution evidence behind it.
+This portfolio project uses simulated chatbot activity to explore a question I worked on at USC. When a user’s attributes change, how do you keep last month’s usage report accurate? The dbt user dimension keeps each version and the dates when it applied. [Read the user-history model →](https://github.com/johnson70630/AI-Analytics-Data-Platform/blob/main/dbt/models/silver/dim_user.sql)
+
+In one validation run, all **9 tasks** passed and **4 of 48 monitoring checks** raised warnings. The DataOps Command Center lets you trace each warning back to the underlying check.
 
 **Along the line** · Simulated chatbot activity → Delta tables → dbt marts → health checks
 
@@ -45,11 +53,9 @@ All **9 tasks** passed in one validation run of my simulated chatbot analytics p
 
 </details>
 
-## About me
+## More about me
 
-- My recent work includes data infrastructure supporting **50K+ weekly AI interactions** and job-market pipelines built on **2M+ historical user interactions**.
-- I work on batch and streaming ETL/ELT, warehouse modeling, data quality, and cloud infrastructure. I’m currently digging deeper into distributed processing and real-time streaming.
-- Ask me about Python, SQL, Airflow, Kafka, dbt, Snowflake, PySpark, AWS, or data modeling. You can also find me on [LeetCode](https://www.leetcode.com/johnson70630) and [Twitter](https://twitter.com/johnsonchang0_0).
+I studied economics at Fu Jen Catholic University before earning my master’s in Applied Data Science at USC. Ask me about late-arriving data, historical warehouse models, or debugging a streaming job. You can also find me on [LeetCode](https://www.leetcode.com/johnson70630) and [Twitter](https://twitter.com/johnsonchang0_0).
 
 <details>
 <summary>Open my toolbox</summary>
