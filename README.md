@@ -58,6 +58,34 @@ A Streamlit app groups similarly worded questions so reviewers can spot duplicat
 
 ## Tools I use
 
-- **Data platforms** · Python, SQL, Databricks, Delta Lake, Kafka, Spark, Airflow, dbt, Snowflake, AWS
-- **AI and retrieval** · LangGraph, LangChain, OpenAI API, PyTorch, Hugging Face Transformers, FAISS, Qdrant
-- **Applications and delivery** · FastAPI, Docker, GitHub Actions, Tableau
+<p>
+  <img src="assets/tools/python.png" width="102" alt="Python" title="Python">
+  <img src="assets/tools/sql.png" width="102" alt="SQL" title="SQL">
+  <img src="assets/tools/databricks.png" width="102" alt="Databricks" title="Databricks">
+  <img src="assets/tools/kafka.png" width="102" alt="Kafka" title="Kafka">
+  <img src="assets/tools/spark.png" width="102" alt="Spark" title="Spark">
+  <img src="assets/tools/langgraph.png" width="102" alt="LangGraph" title="LangGraph">
+  <img src="assets/tools/pytorch.png" width="102" alt="PyTorch" title="PyTorch">
+  <img src="assets/tools/docker.png" width="102" alt="Docker" title="Docker">
+</p>
+
+<details>
+<summary>More tools</summary>
+
+<p>
+  <img src="assets/tools/delta.png" width="102" alt="Delta Lake" title="Delta Lake">
+  <img src="assets/tools/airflow.png" width="102" alt="Airflow" title="Airflow">
+  <img src="assets/tools/dbt.png" width="102" alt="dbt" title="dbt">
+  <img src="assets/tools/snowflake.png" width="102" alt="Snowflake" title="Snowflake">
+  <img src="assets/tools/aws.png" width="102" alt="AWS" title="AWS">
+  <img src="assets/tools/langchain.png" width="102" alt="LangChain" title="LangChain">
+  <img src="assets/tools/openai.png" width="102" alt="OpenAI API" title="OpenAI API">
+  <img src="assets/tools/hugging-face.png" width="102" alt="Hugging Face Transformers" title="Hugging Face Transformers">
+  <img src="assets/tools/faiss.png" width="102" alt="FAISS" title="FAISS">
+  <img src="assets/tools/qdrant.png" width="102" alt="Qdrant" title="Qdrant">
+  <img src="assets/tools/fastapi.png" width="102" alt="FastAPI" title="FastAPI">
+  <img src="assets/tools/actions.png" width="102" alt="GitHub Actions" title="GitHub Actions">
+  <img src="assets/tools/tableau.png" width="102" alt="Tableau" title="Tableau">
+</p>
+
+</details>
