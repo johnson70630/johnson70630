@@ -1,43 +1,58 @@
-<h1 align="center">Hi 👋, I'm Johnson Chang</h1>
-<h3 align="center">Data Engineer | USC M.S. in Applied Data Science</h3>
+![A pixel-art train waits at Data Line station under a sunset skyline.](assets/data-line.png)
 
-<p align="center">
-  I build scalable data pipelines, analytics-ready datasets, and reliable data infrastructure for AI, analytics, and business applications.
-</p>
+# Hi 👋, I’m Johnson Chang
 
-- 🔭 I’m currently pursuing full-time opportunities in **Data Engineering, Analytics Engineering, and Data Platform Engineering**
+**Data Engineer · USC M.S. in Applied Data Science**
 
-- 🎓 I earned my **M.S. in Applied Data Science from the University of Southern California**
+I build scalable data pipelines, analytics-ready datasets, and reliable data infrastructure for AI, analytics, and business applications. I’m pursuing full-time opportunities in data engineering, analytics engineering, and data platform engineering.
 
-- 🛠️ I have experience building **batch and streaming ETL/ELT pipelines, warehouse models, data quality workflows, and cloud-based data platforms**
+[LinkedIn](https://linkedin.com/in/johnson-chang/) · [Email](mailto:johnson.work1998@gmail.com) · [All repositories](https://github.com/johnson70630?tab=repositories)
 
-- 📊 My recent work includes data infrastructure supporting **50K+ weekly AI interactions**, job-market pipelines built on **2M+ historical user interactions**, and a blockchain platform processing **3M+ records**
+## Ride the Data Line
 
-- 🌱 I’m currently expanding my knowledge in **distributed processing, cloud data platforms, real-time streaming, and production data architecture**
+Pick a stop to see what happens to the data.
 
-- 👨‍💻 Explore my projects at [github.com/johnson70630](https://github.com/johnson70630?tab=repositories)
+<details>
+<summary>🟠 <strong>Ingestion Station</strong> · Follow a blockchain event</summary>
 
-- 💬 Ask me about **Python, SQL, ETL/ELT, Airflow, Kafka, dbt, Snowflake, PySpark, AWS, and data modeling**
+My blockchain platform processes more than **3 million records** into datasets for investment research and governance analysis. Uniswap and Aave events arrive over WebSockets. A separate poller samples Chainlink prices, so each feed can run at its own pace.
 
-- 📫 Reach me at **johnson.work1998@gmail.com**
+**Along the line** · Alchemy APIs → Kafka → PySpark → partitioned Parquet
 
-- ⚡ Fun fact: **I enjoy turning messy datasets into reliable systems—and I can make fart sounds with my hands**
+[Explore Real-Time Blockchain Analytics →](https://github.com/johnson70630/Real-Time-Blockchain-Analytics)
 
-<h3 align="left">Connect with me:</h3>
+</details>
 
-<p align="left">
-  <a href="https://twitter.com/johnsonchang0_0" target="_blank">
-    <img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=x&logoColor=white" alt="Twitter" />
-  </a>
-  <a href="https://linkedin.com/in/johnson-chang/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="https://www.leetcode.com/johnson70630" target="_blank">
-    <img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode" />
-  </a>
-</p>
+<details>
+<summary>🟣 <strong>Warehouse Junction</strong> · Trace a swap into a dashboard</summary>
 
-<h3 align="left">Data Engineering Languages and Tools:</h3>
+A Uniswap V3 swap starts as an event from The Graph. Airflow picks up new events, S3 holds the raw data, and dbt turns Snowflake tables into incremental marts for a Streamlit dashboard.
+
+**Along the line** · The Graph → Airflow → S3 → Snowflake + dbt → Streamlit
+
+[Explore the DeFi Data Pipeline →](https://github.com/johnson70630/Defi-Data-Pipeline)
+
+</details>
+
+<details>
+<summary>🟢 <strong>Observability Depot</strong> · Investigate a healthy-looking run</summary>
+
+All **9 tasks** passed in one validation run of my simulated chatbot analytics platform. Four of its **48 monitoring checks** still raised warnings. The DataOps Command Center lets you trace a warning back to the checks and execution evidence behind it.
+
+**Along the line** · Simulated chatbot activity → Delta tables → dbt marts → health checks
+
+[Explore the AI Analytics Data Platform →](https://github.com/johnson70630/AI-Analytics-Data-Platform)
+
+</details>
+
+## About me
+
+- My recent work includes data infrastructure supporting **50K+ weekly AI interactions** and job-market pipelines built on **2M+ historical user interactions**.
+- I work on batch and streaming ETL/ELT, warehouse modeling, data quality, and cloud infrastructure. I’m currently digging deeper into distributed processing and real-time streaming.
+- Ask me about Python, SQL, Airflow, Kafka, dbt, Snowflake, PySpark, AWS, or data modeling. You can also find me on [LeetCode](https://www.leetcode.com/johnson70630) and [Twitter](https://twitter.com/johnsonchang0_0).
+
+<details>
+<summary>Open my toolbox</summary>
 
 <p align="left">
   <a href="https://www.python.org" target="_blank" rel="noreferrer">
@@ -105,31 +120,10 @@
   </a>
 </p>
 
-<h3 align="left">What I Work On:</h3>
+</details>
 
-- **Data Pipelines:** Batch and streaming ingestion, transformation, validation, and orchestration
-- **Data Warehousing:** Staging, fact, dimension, and curated data models
-- **Distributed Processing:** PySpark-based transformation and aggregation workflows
-- **Data Quality:** Schema validation, incremental processing, pipeline testing, and monitoring
-- **Cloud Infrastructure:** AWS S3, Snowflake, BigQuery, Docker, and CI/CD workflows
-- **Analytics Enablement:** Trusted datasets for dashboards, reporting, AI evaluation, and machine learning
-
-<h3 align="left">Featured Project:</h3>
-
-### Blockchain Data Platform
-
-An end-to-end blockchain analytics platform that processes more than **3 million blockchain records** into curated protocol-level datasets for investment research and governance analysis.
-
-**Key technologies:** Apache Kafka, Alchemy APIs, PySpark, Parquet, Docker, and GitHub Actions
-
-**Key capabilities:**
-
-- Streaming blockchain event ingestion
-- Partitioned raw data storage
-- Distributed transformation and aggregation
-- Multi-protocol data standardization
-- Automated pipeline testing and deployment
-- Analytics-ready datasets for investment and governance teams
+<details>
+<summary>View my GitHub activity</summary>
 
 <p>
   <img align="center" src="https://github-readme-stats.vercel.app/api?username=johnson70630&show_icons=true&locale=en" alt="Johnson Chang GitHub Stats" />
@@ -138,3 +132,12 @@ An end-to-end blockchain analytics platform that processes more than **3 million
 <p>
   <img align="center" src="https://streak-stats.demolab.com/?user=johnson70630" alt="Johnson Chang GitHub Streak" />
 </p>
+
+</details>
+
+<details>
+<summary>🎟️ Check the back of your ticket</summary>
+
+I enjoy turning messy datasets into reliable systems—and I can make fart sounds with my hands.
+
+</details>
