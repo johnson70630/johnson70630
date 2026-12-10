@@ -7,7 +7,7 @@
 
 **Data & AI Engineer · M.S. in Applied Data Science, USC**
 
-I’m exploring how to build **AI agents** that help people investigate a question. Two problems I’m working on are finding relevant coverage in financial news and tracing a data-quality warning back to the check that raised it.
+I’m building an **agent loop for enterprise workflows**. The part I’m exploring is what happens after a tool returns a result. Does the agent have enough evidence to finish, should it take another step, or does it need a person’s judgment?
 
 At USC, I built data pipelines that helped researchers choose language models for a course assistant handling **50K+ interactions a week**. At AllSumJobs, I trained a recommender to find courses a user might want to take next.
 
@@ -30,14 +30,39 @@ I’m looking for full-time roles building data platforms, retrieval systems, an
 
 ### FiNN-AI Newsstand
 
-Ask FiNN-AI a question like “What does a rate cut mean, and how is it showing up in the news?” This financial news assistant searches articles and a glossary so it can explain a term alongside the coverage that mentions it.
+I built FiNN-AI to explore retrieval over financial news and a glossary. **Pick a sample question** to walk through an illustrative run of the workflow.
 
 <details>
-<summary>Follow a question through LangGraph</summary>
+<summary>What does a rate cut mean in this headline?</summary>
 
-The workflow breaks the question into tasks, searches by embedding similarity, and filters the results by keyword. FinBERT labels the sentiment of matching headlines and excerpts. When the search finds context, the answer step asks the model to cite the retrieved material. [Read the workflow →](https://github.com/johnson70630/FiNN-AI/blob/main/backend/services/rag_service.py)
+1. **Plan.** Identify what the term means and what the headline says happened.
+2. **Retrieve.** Embed the original question, search articles and glossary entries, then filter by keyword. Imagine a glossary definition and a headline announcing a rate cut both match.
+3. **Check sentiment.** FinBERT labels the tone of the headline and its opening excerpt.
+4. **Answer.** The model gets the article and definition as numbered passages. It can use the definition to explain the term and cite the article for what happened.
 
 </details>
+
+<details>
+<summary>How are two headlines framing a share buyback?</summary>
+
+1. **Plan.** Identify coverage of the buyback and compare the language the outlets use.
+2. **Retrieve.** Suppose two articles match. One leads with cash returned to shareholders. The other leads with concerns about the price paid.
+3. **Check sentiment.** FinBERT scores each headline and excerpt separately and stores those labels in the workflow state.
+4. **Answer.** The answer model reads the retrieved text. It can quote the contrasting phrases and point readers to each article. The sentiment labels stay in state and are separate from the answer prompt.
+
+</details>
+
+<details>
+<summary>What did the fictional Night Rail Co. report?</summary>
+
+1. **Plan.** Look for the company’s report and identify the figures it disclosed.
+2. **Retrieve.** In this example, the search returns no matching articles or glossary entries after filtering.
+3. **Check sentiment.** With no headlines to score, this step produces an empty list.
+4. **Answer.** FiNN-AI falls back to the model’s general knowledge. For this fictional company there is no retrieved report to cite, so any figures in a reply would be unsupported.
+
+</details>
+
+[Read the four workflow steps →](https://github.com/johnson70630/FiNN-AI/blob/main/backend/services/rag_service.py#L311)
 
 [Explore FiNN-AI →](https://github.com/johnson70630/FiNN-AI)
 
