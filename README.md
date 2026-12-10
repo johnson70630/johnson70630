@@ -9,14 +9,20 @@
 
 I build data pipelines for questions people ask every day. In Taipei, it was how trading activity changed overnight. At USC, it was which AI models students used and what each interaction cost. I’m looking for full-time roles in data engineering, analytics engineering, and data platform engineering.
 
-[LinkedIn](https://linkedin.com/in/johnson-chang/) · [Email](mailto:johnson.work1998@gmail.com) · [All repositories](https://github.com/johnson70630?tab=repositories)
+<p>
+  <a href="https://linkedin.com/in/johnson-chang/"><img src="assets/link-linkedin.png" width="28" height="28" align="absmiddle" alt=""> LinkedIn</a> &nbsp;
+  <a href="mailto:johnson.work1998@gmail.com"><img src="assets/link-email.png" width="28" height="28" align="absmiddle" alt=""> Email</a> &nbsp;
+  <a href="https://github.com/johnson70630?tab=repositories"><img src="assets/link-repositories.png" width="28" height="28" align="absmiddle" alt=""> All repositories</a>
+</p>
 
 ## Ride the Data Line
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="36%" valign="top">
 <a href="https://github.com/johnson70630/Real-Time-Blockchain-Analytics"><img src="assets/ingestion-station.png" alt="Explore Real-Time Blockchain Analytics"></a>
+</td>
+<td valign="top">
 
 ### Ingestion Station
 
@@ -32,8 +38,12 @@ Kafka carries the event to Spark Structured Streaming. The stream writes partiti
 [Real-Time Blockchain Analytics →](https://github.com/johnson70630/Real-Time-Blockchain-Analytics)
 
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td width="36%" valign="top">
 <a href="https://github.com/johnson70630/Defi-Data-Pipeline"><img src="assets/warehouse-junction.png" alt="Explore the DeFi Data Pipeline"></a>
+</td>
+<td valign="top">
 
 ### Warehouse Junction
 
@@ -50,13 +60,27 @@ Airflow extracts swap events from The Graph and writes them to S3. Snowflake loa
 
 </td>
 </tr>
-</table>
+<tr>
+<td width="36%" valign="top">
+<a href="https://github.com/johnson70630/AI-Analytics-Data-Platform"><img src="assets/observability-depot.png" alt="Explore the AI Analytics Data Platform"></a>
+</td>
+<td valign="top">
 
 ### Observability Depot
 
 My AI Analytics Data Platform tracks a simulated chatbot product. Its DataOps Command Center showed **9 of 9 Lakeflow tasks completed**. A separate health snapshot showed **4 warnings across 48 checks**. [View the captured results →](https://github.com/johnson70630/AI-Analytics-Data-Platform#daily-health-review)
 
-**Try the freshness puzzle.** Suppose payment rows landed ten minutes ago, but even the newest payment event is 80 hours behind the newest activity anywhere in the project. The freshness threshold is 72 hours. Which comparison explains why payments show a warning?
+[Try the freshness puzzle ↓](#freshness-puzzle)
+
+[AI Analytics Data Platform →](https://github.com/johnson70630/AI-Analytics-Data-Platform) · [Explore the dbt user-history model →](https://github.com/johnson70630/AI-Analytics-Data-Platform/blob/main/dbt/models/silver/dim_user.sql)
+
+</td>
+</tr>
+</table>
+
+### Freshness puzzle
+
+Suppose payment rows landed ten minutes ago, but even the newest payment event is 80 hours behind the newest activity anywhere in the project. The freshness threshold is 72 hours. Which comparison explains why payments show a warning?
 
 <details>
 <summary>Compare the payment’s arrival time with the clock</summary>
@@ -78,8 +102,6 @@ Exactly. The model takes the latest event time for each entity, then finds the l
 That measures how long the job ran. Even a quick, successful run can process older events. Check the two timestamps the freshness model takes from the data.
 
 </details>
-
-[AI Analytics Data Platform →](https://github.com/johnson70630/AI-Analytics-Data-Platform) · [Explore the dbt user-history model →](https://github.com/johnson70630/AI-Analytics-Data-Platform/blob/main/dbt/models/silver/dim_user.sql)
 
 ## Experience and toolkit
 
