@@ -5,12 +5,14 @@
 
 # Johnson Chang
 
-**Data Engineer · USC M.S. in Applied Data Science**
+**Data & AI Engineer · M.S. in Applied Data Science, USC**
 
-I build data pipelines for questions people ask every day. In Taipei, it was how trading activity changed overnight. At USC, it was which AI models students used and what each interaction cost. I’m looking for full-time roles in data engineering, analytics engineering, and data platform engineering.
+At USC, I built data pipelines that helped researchers choose language models for a course assistant handling **50K+ interactions a week**. At AllSumJobs, I trained a recommender to find courses a user might want to take next.
+
+I’m looking for full-time roles building data platforms, retrieval systems, and AI applications.
 
 <p>
-  <a href="https://linkedin.com/in/johnson-chang/"><img src="assets/link-linkedin.png" width="28" height="28" align="absmiddle" alt=""> LinkedIn</a> &nbsp;
+  <a href="https://www.linkedin.com/in/johnson-chang/"><img src="assets/link-linkedin.png" width="28" height="28" align="absmiddle" alt=""> LinkedIn</a> &nbsp;
   <a href="mailto:johnson.work1998@gmail.com"><img src="assets/link-email.png" width="28" height="28" align="absmiddle" alt=""> Email</a> &nbsp;
   <a href="https://github.com/johnson70630?tab=repositories"><img src="assets/link-repositories.png" width="28" height="28" align="absmiddle" alt=""> All repositories</a>
 </p>
@@ -26,16 +28,16 @@ I build data pipelines for questions people ask every day. In Taipei, it was how
 
 ### Ingestion Station
 
-I led the USC Blockchain Club project that processed **2M+ on-chain events**. A swap arrives over a WebSocket and becomes a record that researchers can query in Snowflake.
+I led a USC Blockchain Club team building two ways to explore blockchain data. Researchers could query on-chain activity in Snowflake, and newcomers could ask a question and get an explanation with citations to the documentation.
 
 <details>
-<summary>Follow a blockchain event</summary>
+<summary>Explore the pipeline and the assistant</summary>
 
-Kafka carries the event to Spark Structured Streaming. The stream writes partitioned Parquet files to S3 and keeps checkpoints so it can resume after an interruption.
+On the analytics side, Kafka and Spark Structured Streaming carried **2M+ on-chain events** into partitioned files on S3. On the assistant side, I combined keyword and embedding search in Qdrant, reranked the documents, and checked whether the cited passages supported each answer.
 
 </details>
 
-[Real-Time Blockchain Analytics →](https://github.com/johnson70630/Real-Time-Blockchain-Analytics)
+[Explore the streaming pipeline →](https://github.com/johnson70630/Real-Time-Blockchain-Analytics)
 
 </td>
 </tr>
@@ -68,7 +70,7 @@ Airflow extracts swap events from The Graph and writes them to S3. Snowflake loa
 
 ### Observability Depot
 
-My AI Analytics Data Platform tracks a simulated chatbot product. Its DataOps Command Center showed **9 of 9 Lakeflow tasks completed**. A separate health snapshot showed **4 warnings across 48 checks**. [View the captured results →](https://github.com/johnson70630/AI-Analytics-Data-Platform#daily-health-review)
+I built a Databricks platform for a simulated chatbot product. A read-only LangGraph agent helps an engineer trace a warning to the underlying checks. In the demo, **all 9 tasks finished**, while a separate health snapshot showed **4 warnings across 48 checks**. [View the captured results →](https://github.com/johnson70630/AI-Analytics-Data-Platform#daily-health-review)
 
 [Try the freshness puzzle ↓](#freshness-puzzle)
 
@@ -78,7 +80,20 @@ My AI Analytics Data Platform tracks a simulated chatbot product. Its DataOps Co
 </tr>
 </table>
 
-### Freshness puzzle
+## Selected experience
+
+- **USC Viterbi · Research Assistant (Data Engineering & AI).** I evaluated **10+ language models** using benchmarks and user feedback to compare answer quality, retrieval accuracy, latency, and cost. I also built a LangGraph agent that read failed-job logs and suggested fixes for engineers to review. It cut time spent troubleshooting recurring issues by **about 70%**.
+- **AllSumJobs · Data Scientist Intern.** I used **2M+ historical interactions** to build course recommendations. I trained a two-tower model in PyTorch to represent users and courses in the same embedding space, then compared five retrieval approaches on precision and latency.
+- **Capital Futures · Data Analyst.** I worked with customer service and marketing in Taipei to turn trading activity into reporting and campaign forecasts. Replacing recurring spreadsheet exports with incremental Python and MySQL jobs cut daily reporting time by **70%**.
+
+I studied economics at Fu Jen Catholic University before earning my master’s at USC. You can also find me on [LeetCode](https://www.leetcode.com/johnson70630) and [Twitter](https://twitter.com/johnsonchang0_0).
+
+## AI experiments
+
+- **Financial news retrieval.** FiNN-AI collects news and market terminology so readers can ask questions about the stories behind a stock. [Explore FiNN-AI →](https://github.com/johnson70630/FiNN-AI)
+- **Math reasoning.** Through NTUAI, I explored how prompting changes an LLM’s approach to math problems. The repo shows the prompts and a worked example so you can inspect the reasoning yourself. [Explore the math experiments →](https://github.com/johnson70630/Prompt-Engineering-for-Math-Problems)
+
+## Freshness puzzle
 
 Suppose payment rows landed ten minutes ago, but even the newest payment event is 80 hours behind the newest activity anywhere in the project. The freshness threshold is 72 hours. Which comparison explains why payments show a warning?
 
@@ -103,82 +118,13 @@ That measures how long the job ran. Even a quick, successful run can process old
 
 </details>
 
-## Experience and toolkit
-
-- **USC Viterbi · Data Engineer Research Assistant.** The course assistant handled **50K+ interactions a week**. I changed the daily Delta Lake jobs to process only the relevant arrival-date partitions and merge updates safely on reruns. That cut daily pipeline runtime by **about 80%**.
-- **AllSumJobs · Data Engineer Intern.** Some job-market interactions arrived after the daily extraction window. I switched ingestion from event dates to arrival-time watermarks so those records made it into the recommendation datasets. The AWS pipeline supported **2M+ historical interactions**.
-- **Capital Futures · Analytics Engineer.** I replaced a manual CRM-to-Excel workflow with a MySQL reporting database and daily Python updates. That cut daily reporting time by **70%** across roughly **100K customer accounts**.
-
-I studied economics at Fu Jen Catholic University before earning my master’s in Applied Data Science at USC. Ask me about late-arriving data, historical warehouse models, or debugging a streaming job. You can also find me on [LeetCode](https://www.leetcode.com/johnson70630) and [Twitter](https://twitter.com/johnsonchang0_0).
-
 <details>
 <summary>Open my toolbox</summary>
 
-<p align="left">
-  <a href="https://www.python.org" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  </a>
-
-  <a href="https://www.postgresql.org/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  </a>
-
-  <a href="https://www.mysql.com/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
-  </a>
-
-  <a href="https://www.snowflake.com/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Snowflake-29B5E8?style=for-the-badge&logo=snowflake&logoColor=white" alt="Snowflake" />
-  </a>
-
-  <a href="https://cloud.google.com/bigquery" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/BigQuery-669DF6?style=for-the-badge&logo=googlebigquery&logoColor=white" alt="BigQuery" />
-  </a>
-
-  <a href="https://spark.apache.org/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Apache%20Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white" alt="Apache Spark" />
-  </a>
-
-  <a href="https://airflow.apache.org/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Apache%20Airflow-017CEE?style=for-the-badge&logo=apacheairflow&logoColor=white" alt="Apache Airflow" />
-  </a>
-
-  <a href="https://www.getdbt.com/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white" alt="dbt" />
-  </a>
-
-  <a href="https://kafka.apache.org/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Apache%20Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white" alt="Apache Kafka" />
-  </a>
-
-  <a href="https://www.docker.com/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-  </a>
-
-  <a href="https://aws.amazon.com/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="AWS" />
-  </a>
-
-  <a href="https://git-scm.com/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
-  </a>
-
-  <a href="https://github.com/features/actions" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-  </a>
-
-  <a href="https://pandas.pydata.org/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas" />
-  </a>
-
-  <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  </a>
-
-  <a href="https://www.tableau.com/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&logo=tableau&logoColor=white" alt="Tableau" />
-  </a>
-</p>
+- **Data platforms** · Python, SQL, Databricks, Delta Lake, Kafka, Spark, Airflow, dbt, Snowflake, AWS
+- **Retrieval and recommendations** · PyTorch, Hugging Face Transformers, FAISS, Qdrant
+- **LLM applications** · LangChain, LangGraph, OpenAI API, FastAPI
+- **Delivery and reporting** · Docker, GitHub Actions, Tableau
 
 </details>
 
