@@ -1,59 +1,91 @@
-![A pixel-art train waits at Data Line station under a sunset skyline.](assets/data-line.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/data-line.png">
+  <img src="assets/data-line.gif" alt="A pixel-art train pulls out of Data Line station under a sunset skyline.">
+</picture>
 
-# Hi 👋, I’m Johnson Chang
+# Johnson Chang
 
 **Data Engineer · USC M.S. in Applied Data Science**
 
-I got into data engineering in Taipei, where I turned trading reports built in Excel into daily Python pipelines. At USC, I built a Databricks lakehouse that helped the AI course-assistant team understand what students used, how the models performed, and what each one cost. I’m looking for full-time roles in data engineering, analytics engineering, and data platform engineering.
+I build data pipelines for questions people ask every day. In Taipei, it was how trading activity changed overnight. At USC, it was which AI models students used and what each interaction cost. I’m looking for full-time roles in data engineering, analytics engineering, and data platform engineering.
 
 [LinkedIn](https://linkedin.com/in/johnson-chang/) · [Email](mailto:johnson.work1998@gmail.com) · [All repositories](https://github.com/johnson70630?tab=repositories)
 
-## Selected experience
+## Ride the Data Line
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/johnson70630/Real-Time-Blockchain-Analytics"><img src="assets/ingestion-station.png" alt="Explore Real-Time Blockchain Analytics"></a>
+
+### Ingestion Station
+
+I led the USC Blockchain Club project that processed **2M+ on-chain events**. A swap arrives over a WebSocket and becomes a record that researchers can query in Snowflake.
+
+<details>
+<summary>Follow a blockchain event</summary>
+
+Kafka carries the event to Spark Structured Streaming. The stream writes partitioned Parquet files to S3 and keeps checkpoints so it can resume after an interruption.
+
+</details>
+
+[Real-Time Blockchain Analytics →](https://github.com/johnson70630/Real-Time-Blockchain-Analytics)
+
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/johnson70630/Defi-Data-Pipeline"><img src="assets/warehouse-junction.png" alt="Explore the DeFi Data Pipeline"></a>
+
+### Warehouse Junction
+
+This project turns individual Uniswap V3 swaps into tables you can explore in a Streamlit dashboard. Each run picks up where the previous batch ended.
+
+<details>
+<summary>Trace a swap into the warehouse</summary>
+
+Airflow extracts swap events from The Graph and writes them to S3. Snowflake loads those records, then dbt transforms them into the tables behind the dashboard.
+
+</details>
+
+[DeFi Data Pipeline →](https://github.com/johnson70630/Defi-Data-Pipeline)
+
+</td>
+</tr>
+</table>
+
+### Observability Depot
+
+My AI Analytics Data Platform tracks a simulated chatbot product. Its DataOps Command Center showed **9 of 9 Lakeflow tasks completed**. A separate health snapshot showed **4 warnings across 48 checks**. [View the captured results →](https://github.com/johnson70630/AI-Analytics-Data-Platform#daily-health-review)
+
+**Try the freshness puzzle.** Suppose payment rows landed ten minutes ago, but even the newest payment event is 80 hours behind the newest activity anywhere in the project. The freshness threshold is 72 hours. Which comparison explains why payments show a warning?
+
+<details>
+<summary>Compare the payment’s arrival time with the clock</summary>
+
+That gives you ten minutes. It tells you the pipeline received a row recently. A freshly ingested row can still describe an old payment. Try the comparison that uses event time.
+
+</details>
+
+<details>
+<summary>Compare the newest payment event with the newest project event</summary>
+
+Exactly. The model takes the latest event time for each entity, then finds the latest across all entities. Payments trail that reference by **80 hours**, crossing the **72-hour** warning threshold. Next I’d check whether the source had newer payments to send. [Inspect the freshness SQL →](https://github.com/johnson70630/AI-Analytics-Data-Platform/blob/main/dbt/models/observability/dq_entity_freshness.sql)
+
+</details>
+
+<details>
+<summary>Compare the Lakeflow run’s start and finish times</summary>
+
+That measures how long the job ran. Even a quick, successful run can process older events. Check the two timestamps the freshness model takes from the data.
+
+</details>
+
+[AI Analytics Data Platform →](https://github.com/johnson70630/AI-Analytics-Data-Platform) · [Explore the dbt user-history model →](https://github.com/johnson70630/AI-Analytics-Data-Platform/blob/main/dbt/models/silver/dim_user.sql)
+
+## Experience and toolkit
 
 - **USC Viterbi · Data Engineer Research Assistant.** The course assistant handled **50K+ interactions a week**. I changed the daily Delta Lake jobs to process only the relevant arrival-date partitions and merge updates safely on reruns. That cut daily pipeline runtime by **about 80%**.
 - **AllSumJobs · Data Engineer Intern.** Some job-market interactions arrived after the daily extraction window. I switched ingestion from event dates to arrival-time watermarks so those records made it into the recommendation datasets. The AWS pipeline supported **2M+ historical interactions**.
 - **Capital Futures · Analytics Engineer.** I replaced a manual CRM-to-Excel workflow with a MySQL reporting database and daily Python updates. That cut daily reporting time by **70%** across roughly **100K customer accounts**.
-
-## Ride the Data Line
-
-Pick a stop to see what happens to the data.
-
-<details>
-<summary>🟠 <strong>Ingestion Station</strong> · Follow a blockchain event</summary>
-
-I led the **USC Blockchain Club** project that processed **2M+ on-chain events** for blockchain education and analytics. Follow a Uniswap swap or an Aave event from a WebSocket feed through Kafka and Spark Structured Streaming to partitioned files in S3. Checkpoints let the stream pick up where it left off.
-
-**Along the line** · Alchemy APIs → Kafka → Spark Structured Streaming → Parquet on S3 → Snowflake
-
-[Explore Real-Time Blockchain Analytics →](https://github.com/johnson70630/Real-Time-Blockchain-Analytics)
-
-</details>
-
-<details>
-<summary>🟣 <strong>Warehouse Junction</strong> · Trace a swap into a dashboard</summary>
-
-A Uniswap V3 swap starts as an event from The Graph. Airflow picks up new events, S3 holds the raw data, and dbt turns Snowflake tables into incremental marts for a Streamlit dashboard.
-
-**Along the line** · The Graph → Airflow → S3 → Snowflake + dbt → Streamlit
-
-[Explore the DeFi Data Pipeline →](https://github.com/johnson70630/Defi-Data-Pipeline)
-
-</details>
-
-<details>
-<summary>🟢 <strong>Observability Depot</strong> · Investigate a healthy-looking run</summary>
-
-This portfolio project uses simulated chatbot activity to explore a question I worked on at USC. When a user’s attributes change, how do you keep last month’s usage report accurate? The dbt user dimension keeps each version and the dates when it applied. [Read the user-history model →](https://github.com/johnson70630/AI-Analytics-Data-Platform/blob/main/dbt/models/silver/dim_user.sql)
-
-In one validation run, all **9 tasks** passed and **4 of 48 monitoring checks** raised warnings. The DataOps Command Center lets you trace each warning back to the underlying check.
-
-**Along the line** · Simulated chatbot activity → Delta tables → dbt marts → health checks
-
-[Explore the AI Analytics Data Platform →](https://github.com/johnson70630/AI-Analytics-Data-Platform)
-
-</details>
-
-## More about me
 
 I studied economics at Fu Jen Catholic University before earning my master’s in Applied Data Science at USC. Ask me about late-arriving data, historical warehouse models, or debugging a streaming job. You can also find me on [LeetCode](https://www.leetcode.com/johnson70630) and [Twitter](https://twitter.com/johnsonchang0_0).
 
