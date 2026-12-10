@@ -7,6 +7,8 @@
 
 **Data & AI Engineer · M.S. in Applied Data Science, USC**
 
+I’m exploring how to build **AI agents** that help people investigate a question. Two problems I’m working on are finding relevant coverage in financial news and tracing a data-quality warning back to the check that raised it.
+
 At USC, I built data pipelines that helped researchers choose language models for a course assistant handling **50K+ interactions a week**. At AllSumJobs, I trained a recommender to find courses a user might want to take next.
 
 I’m looking for full-time roles building data platforms, retrieval systems, and AI applications.
@@ -20,6 +22,27 @@ I’m looking for full-time roles building data platforms, retrieval systems, an
 ## Ride the Data Line
 
 <table>
+<tr>
+<td width="36%" valign="top">
+<a href="https://github.com/johnson70630/FiNN-AI"><img src="assets/finn-newsstand.png" alt="Explore FiNN-AI at the pixel-art platform newsstand"></a>
+</td>
+<td valign="top">
+
+### FiNN-AI Newsstand
+
+Ask FiNN-AI a question like “What does a rate cut mean, and how is it showing up in the news?” This financial news assistant searches articles and a glossary so it can explain a term alongside the coverage that mentions it.
+
+<details>
+<summary>Follow a question through LangGraph</summary>
+
+The workflow breaks the question into tasks, searches by embedding similarity, and filters the results by keyword. FinBERT labels the sentiment of matching headlines and excerpts. When the search finds context, the answer step asks the model to cite the retrieved material. [Read the workflow →](https://github.com/johnson70630/FiNN-AI/blob/main/backend/services/rag_service.py)
+
+</details>
+
+[Explore FiNN-AI →](https://github.com/johnson70630/FiNN-AI)
+
+</td>
+</tr>
 <tr>
 <td width="36%" valign="top">
 <a href="https://github.com/johnson70630/Real-Time-Blockchain-Analytics"><img src="assets/ingestion-station.png" alt="Explore Real-Time Blockchain Analytics"></a>
@@ -88,10 +111,9 @@ I built a Databricks platform for a simulated chatbot product. A read-only LangG
 
 I studied economics at Fu Jen Catholic University before earning my master’s at USC. You can also find me on [LeetCode](https://www.leetcode.com/johnson70630) and [Twitter](https://twitter.com/johnsonchang0_0).
 
-## AI experiments
+## Experiments in math reasoning
 
-- **Financial news retrieval.** FiNN-AI collects news and market terminology so readers can ask questions about the stories behind a stock. [Explore FiNN-AI →](https://github.com/johnson70630/FiNN-AI)
-- **Math reasoning.** Through NTUAI, I explored how prompting changes an LLM’s approach to math problems. The repo shows the prompts and a worked example so you can inspect the reasoning yourself. [Explore the math experiments →](https://github.com/johnson70630/Prompt-Engineering-for-Math-Problems)
+Through NTUAI, I explored how prompting changes an LLM’s approach to math problems. The repo shows the prompts and a worked example so you can inspect the reasoning yourself. [Explore the math experiments →](https://github.com/johnson70630/Prompt-Engineering-for-Math-Problems)
 
 ## Freshness puzzle
 
